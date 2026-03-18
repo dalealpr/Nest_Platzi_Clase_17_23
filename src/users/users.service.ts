@@ -49,6 +49,7 @@ export class UsersService {
   }
 
   async delete(id: number) {
+    await this._findOne(id);
     try {
       await this.userRepository.delete(id);
       return { message: `User id:${id} deleted` };
